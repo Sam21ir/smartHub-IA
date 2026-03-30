@@ -1,0 +1,60 @@
+<div class="page-container">
+  <div class="header-banner">
+    <mat-icon class="banner-icon">help_center</mat-icon>
+    <div>
+      <h1 class="page-title">FAQ Intelligente sur Angular</h1>
+      <p class="page-description">Cliquez sur une question pour interroger Gemini en temps réel et obtenir une réponse claire.</p>
+    </div>
+  </div>
+
+  <div class="faq-container card-content">
+    <mat-accordion class="headers-align">
+      
+      @for (faq of faqs(); track faq.id) {
+        <mat-expansion-panel (opened)="fetchAnswer(faq)">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon color="primary" class="question-icon">help_outline</mat-icon>
+              {{ faq.question }}
+            </mat-panel-title>
+            <mat-panel-description>
+              @if (faq.answer) {
+                <span class="status-badge answer-ready"><mat-icon>check_circle</mat-icon> Répondu</span>
+              } @else if (faq.loading) {
+                <span class="status-badge pending"><mat-icon>sync</mat-icon> Calcul en cours...</span>
+              } @else if (faq.error) {
+                <span class="status-badge error"><mat-icon>error</mat-icon> Échec</span>
+              } @else {
+                <span class="status-badge unread">Cliquer pour révéler</span>
+              }
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+
+          <div class="faq-body">
+            @if (faq.loading) {
+              <div class="faq-loading">
+                <mat-spinner diameter="30"></mat-spinner>
+                <p>Gemini rédige la réponse...</p>
+              </div>
+            }
+
+            @if (faq.error) {
+              <div class="faq-error">
+                <mat-icon>error_outline</mat-icon>
+                <p>{{ faq.error }}</p>
+                <button mat-stroked-button color="warn" (click)="fetchAnswer(faq)">Réessayer</button>
+              </div>
+            }
+
+            @if (faq.answer) {
+              <div class="faq-answer">
+                <p>{{ faq.answer }}</p>
+              </div>
+            }
+          </div>
+
+        </mat-expansion-panel>
+      }
+    </mat-accordion>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<mat-sidenav-container class="sidenav-container">
+  <mat-sidenav #sidenav mode="side" opened class="sidenav">
+    <div class="sidenav-header">
+      <mat-icon>psychology</mat-icon>
+      <h2>SmartHub</h2>
+    </div>
+    
+    <mat-nav-list>
+      <a mat-list-item routerLink="/" routerLinkActive="active-link" [routerLinkActiveOptions]="{exact: true}">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <div matListItemTitle>Tableau de bord</div>
+      </a>
+      
+      <a mat-list-item routerLink="/chat" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>chat</mat-icon>
+        <div matListItemTitle>Chat IA</div>
+      </a>
+      
+      <a mat-list-item routerLink="/summarizer" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>summarize</mat-icon>
+        <div matListItemTitle>Résumeur</div>
+      </a>
+      
+      <a mat-list-item routerLink="/image-analyzer" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>image_search</mat-icon>
+        <div matListItemTitle>Analyse d'image</div>
+      </a>
+      
+      <a mat-list-item routerLink="/faq" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>help_outline</mat-icon>
+        <div matListItemTitle>FAQ Intelligente</div>
+      </a>
+    </mat-nav-list>
+  </mat-sidenav>
+
+  <mat-sidenav-content>
+    <mat-toolbar color="primary">
+      <button mat-icon-button (click)="sidenav.toggle()">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <span>Apprentissage IA avec Gemini</span>
+    </mat-toolbar>
+    
+    <main class="main-content">
+      <router-outlet></router-outlet>
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

@@ -1,0 +1,48 @@
+.full-width {
+  width: 100%;
+}
+
+.editor-card {
+  margin-bottom: 2rem;
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.error-banner {
+  background-color: #ffebee;
+  color: #c62828;
+  padding: 12px;
+  border-radius: 4px;
+  margin-bottom: 2rem;
+  border-left: 4px solid #c62828;
+}
+
+.result-card {
+  background-color: #f8f9fe;
+  border-left: 4px solid var(--primary-color);
+  
+  .icon-avatar {
+    background-color: rgba(83, 74, 183, 0.1);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  mat-card-header {
+    margin-bottom: 16px;
+  }
+
+  .summary-text {
+    line-height: 1.6;
+    color: #333;
+    white-space: pre-wrap;
+    font-size: 1.05rem;
+  }
+}

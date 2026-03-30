@@ -1,0 +1,77 @@
+<div class="page-container">
+  <h1 class="page-title">Analyse d'Image IA</h1>
+  <p class="page-description">Téléchargez une image et découvrez comment Gemini la perçoit.</p>
+
+  <div class="analyzer-layout">
+    <!-- Zone d'import -->
+    <div class="upload-section">
+      <mat-card class="card-content">
+        <mat-card-header>
+          <mat-card-title>L'image à analyser</mat-card-title>
+        </mat-card-header>
+        <mat-card-content class="upload-container">
+          
+          @if (!imagePreview()) {
+            <div class="drop-zone" (click)="fileInput.click()">
+              <mat-icon>cloud_upload</mat-icon>
+              <p>Cliquez pour sélectionner une image (JPG, PNG)</p>
+            </div>
+          } @else {
+            <div class="image-preview">
+              <img [src]="imagePreview()" alt="Aperçu de l'image">
+              <button mat-mini-fab color="warn" class="remove-btn" (click)="imagePreview.set(null)">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+          }
+          <input type="file" #fileInput hidden accept="image/png, image/jpeg, image/webp" (change)="onFileSelected($event)">
+        </mat-card-content>
+        <mat-card-actions align="end">
+          <button mat-raised-button color="primary" [disabled]="!imagePreview() || isLoading()" (click)="analyzeImage()">
+            <mat-icon>visibility</mat-icon> Analyser
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+
+    <!-- Zone de résultat -->
+    <div class="result-section">
+      <mat-card class="card-content result-card" [class.has-result]="analysisResult()">
+        <mat-card-header>
+          <div mat-card-avatar class="icon-avatar">
+            <mat-icon>smart_toy</mat-icon>
+          </div>
+          <mat-card-title>Résultat de l'analyse</mat-card-title>
+        </mat-card-header>
+        
+        <mat-card-content class="result-content">
+          @if (isLoading()) {
+            <div class="loading-state">
+              <mat-spinner diameter="40"></mat-spinner>
+              <p>Gemini examine l'image attentivement...</p>
+            </div>
+          }
+
+          @if (errorMessage()) {
+            <div class="error-state">
+              <mat-icon>error_outline</mat-icon>
+              <p>{{ errorMessage() }}</p>
+            </div>
+          }
+
+          @if (analysisResult()) {
+            <div class="success-result">
+              <p>{{ analysisResult() }}</p>
+            </div>
+          }
+
+          @if (!isLoading() && !analysisResult() && !errorMessage()) {
+            <div class="empty-state">
+              <p>En attente d'une image à analyser.</p>
+            </div>
+          }
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

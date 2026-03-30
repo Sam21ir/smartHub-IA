@@ -1,0 +1,71 @@
+<div class="page-container chat-layout">
+  <div class="chat-header">
+    <h1 class="page-title">Chat IA</h1>
+    <p class="page-description">Discutez en temps réel avec Gemini de Google.</p>
+  </div>
+
+  <div class="chat-box">
+    <div class="messages-container">
+      
+      @if (messages().length === 0) {
+        <div class="empty-state">
+          <mat-icon>chat_bubble_outline</mat-icon>
+          <p>Envoyez un message pour commencer la conversation</p>
+        </div>
+      }
+
+      @for (msg of messages(); track $index) {
+        <div class="message-wrapper" [ngClass]="msg.role">
+          <div class="message-bubble">
+            <span class="role-icon">
+              <mat-icon>{{ msg.role === 'user' ? 'person' : 'smart_toy' }}</mat-icon>
+            </span>
+            <div class="text-content">{{ msg.text }}</div>
+          </div>
+        </div>
+      }
+
+      @if (isLoading()) {
+        <div class="message-wrapper gemini">
+          <div class="message-bubble loading-bubble">
+            <mat-spinner diameter="24"></mat-spinner>
+            <span>Gemini réfléchit...</span>
+          </div>
+        </div>
+      }
+
+      @if (errorMessage()) {
+        <div class="error-message">
+          <mat-icon>error</mat-icon>
+          {{ errorMessage() }}
+        </div>
+      }
+    </div>
+
+    <!-- Zone de frappe -->
+    <div class="input-area">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Posez votre question</mat-label>
+        <textarea 
+          matInput 
+          [ngModel]="userInput()" 
+          (ngModelChange)="userInput.set($event)"
+          (keydown.enter)="$event.preventDefault(); sendMessage()"
+          cdkTextareaAutosize
+          cdkAutosizeMinRows="1"
+          cdkAutosizeMaxRows="5"
+          placeholder="Ex: Explique moi l'API Gemini..."
+          [disabled]="isLoading()"></textarea>
+        
+        <button 
+          mat-icon-button 
+          matSuffix 
+          color="primary" 
+          (click)="sendMessage()" 
+          [disabled]="isLoading() || !userInput().trim()">
+          <mat-icon>send</mat-icon>
+        </button>
+      </mat-form-field>
+    </div>
+  </div>
+</div>

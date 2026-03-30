@@ -1,0 +1,45 @@
+.sidenav-container {
+  height: 100vh;
+}
+
+.sidenav {
+  width: 260px;
+  background-color: #fff;
+  border-right: 1px solid rgba(0,0,0,0.1);
+}
+
+.sidenav-header {
+  padding: 24px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--primary-color);
+  color: white;
+
+  mat-icon {
+    font-size: 32px;
+    height: 32px;
+    width: 32px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+  }
+}
+
+.active-link {
+  background-color: rgba(83, 74, 183, 0.1) !important;
+  color: var(--primary-color) !important;
+  
+  mat-icon {
+    color: var(--primary-color) !important;
+  }
+}
+
+.main-content {
+  height: calc(100vh - 64px); /* 64px = height of mat-toolbar */
+  overflow-y: auto;
+  box-sizing: border-box;
+}
